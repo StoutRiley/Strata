@@ -255,10 +255,10 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 /* ---------- v10 ---------- */
 .sr{gap:4px}
 .h{width:18px;margin-right:2px}
-.tw{display:flex;align-items:center;flex:1 1 auto;min-width:0}
+.stt{display:flex;align-items:center;flex:1 1 auto;min-width:0}
 .sl{width:auto;flex:none;font-size:1rem;font-weight:600;white-space:pre}
 .sl.c{width:auto}
-.tw .ti{flex:1 1 auto;min-width:60px;padding-left:2px}
+.stt .ti{flex:1 1 auto;min-width:60px;padding-left:2px}
 .step.sk{opacity:.5}.step.sk .ti,.step.sk .sl{font-style:italic;color:var(--mu)}
 .dgrp.late{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:color-mix(in srgb,var(--bad) 45%,var(--ln))}
 .mw{position:relative;display:inline-flex;flex:none}
@@ -280,14 +280,30 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
  .hd{left:0}
  .sc{overflow:visible}
  .sc>*{min-width:0}
- .sc>.bar,.sc>textarea,.sc .note{position:static;width:auto}
+ .sc>.bar,.sc>textarea,.sc .note{position:static}
+ .sc>textarea{width:100%}
  .gcard{min-width:610px}
  .sd,.rp{position:static;max-width:none}
- .sr>.tw{flex-shrink:1;min-width:150px}
+ .sr>.stt{flex-shrink:1;min-width:150px}
  .fitb{display:inline-flex}
  .tbar .fitb{flex:none}
 }
 @media (pointer:coarse){.sw{width:30px;height:30px}}
+
+/* ---------- v11 ---------- */
+textarea.as{overflow:hidden;resize:vertical}
+.cbtn{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:.9rem}
+.dotc{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px var(--ln);flex:none}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(239,107,91,.6)}50%{box-shadow:0 0 0 6px rgba(239,107,91,0)}}
+@keyframes glow2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 55%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 1px var(--gc),0 12px 34px color-mix(in srgb,var(--gc) 22%,transparent)}50%{box-shadow:0 0 0 1px var(--gc),0 14px 44px color-mix(in srgb,var(--gc) 42%,transparent)}}
+.bd{animation:glow 2.4s ease-in-out infinite}
+.pulse{animation:glow2 2.2s ease-in-out infinite}
+.g100{animation:breathe 4.5s ease-in-out infinite}
+@media (max-width:720px){
+ .gcard{min-width:620px}
+ body[data-page="goals"] .shell{min-width:640px}
+}
 </style></head><body>
 
 <section id="first" hidden style="max-width:520px;margin:12vh auto;padding:16px"><h1>Welcome</h1><p>Choose a folder where Strata will save your data. A folder in Documents or OneDrive works well.</p><button class="p" onclick="pick()">Choose folder</button></section>
@@ -468,14 +484,18 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
 </main>
 <footer class="ft"><svg class="wv" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="f1" d="M0 26C200 8 400 40 600 24S1000 6 1200 24V60H0Z"/><path class="f2" d="M0 32C180 18 380 46 600 32S1000 16 1200 34V60H0Z"/><path class="f4" d="M0 40C220 30 420 52 640 40S1020 28 1200 42V60H0Z"/><path class="f3" d="M0 48C200 40 440 58 660 48S1020 38 1200 50V60H0Z"/></svg><div class="fti"><span>STRATA · ONE STEP AT A TIME</span><svg class="fos" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><polyline points="17.5,17.0 17.6,17.1 17.6,17.1 17.6,17.2 17.7,17.3 17.7,17.4 17.7,17.5 17.7,17.6 17.6,17.8 17.6,17.9 17.5,18.0 17.4,18.1 17.3,18.2 17.2,18.3 17.0,18.3 16.9,18.4 16.7,18.4 16.5,18.5 16.4,18.5 16.2,18.4 16.0,18.4 15.8,18.3 15.6,18.2 15.5,18.1 15.3,17.9 15.1,17.8 15.0,17.6 14.9,17.4 14.8,17.1 14.7,16.9 14.7,16.6 14.7,16.4 14.7,16.1 14.8,15.8 14.9,15.6 15.0,15.3 15.2,15.0 15.4,14.8 15.6,14.6 15.8,14.4 16.1,14.2 16.4,14.1 16.7,14.0 17.1,13.9 17.4,13.9 17.8,13.9 18.1,13.9 18.5,14.0 18.8,14.1 19.2,14.3 19.5,14.5 19.8,14.8 20.1,15.1 20.3,15.4 20.5,15.7 20.7,16.1 20.9,16.5 20.9,16.9 21.0,17.4 21.0,17.8 20.9,18.3 20.8,18.7 20.7,19.2 20.4,19.6 20.2,20.0 19.9,20.4 19.5,20.7 19.1,21.0 18.7,21.3 18.2,21.5 17.7,21.7 17.2,21.8 16.7,21.8 16.1,21.8 15.6,21.8 15.1,21.6 14.5,21.5 14.0,21.2 13.5,20.9 13.1,20.5 12.7,20.1 12.3,19.7 12.0,19.2 11.7,18.6 11.5,18.0 11.4,17.4 11.3,16.8 11.3,16.2 11.4,15.5 11.5,14.9 11.7,14.3 12.0,13.7 12.3,13.1 12.8,12.6 13.2,12.1 13.8,11.7 14.3,11.3 15.0,11.0 15.6,10.7 16.3,10.5 17.0,10.5 17.8,10.4 18.5,10.5 19.2,10.6 19.9,10.9 20.6,11.2 21.3,11.6 21.9,12.0 22.4,12.5 22.9,13.1 23.4,13.8 23.8,14.5 24.1,15.2 24.3,16.0 24.4,16.8 24.4,17.6 24.4,18.4 24.2,19.3 24.0,20.1 23.7,20.8 23.3,21.6 22.8,22.3 22.2,22.9 21.5,23.5 20.8,24.0 20.0,24.5 19.2,24.8 18.4,25.1 17.5,25.2 16.6,25.3 15.6,25.3 14.7,25.1 13.8,24.9 13.0,24.5 12.1,24.1 11.3,23.6 10.6,22.9 9.9,22.2 9.4,21.5 8.9,20.6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round"/></svg><span id="warn" class="bad"></span></div></footer></div>
-<section id="welcome" class="wl" hidden role="dialog" aria-modal="true" aria-labelledby="wlt"><div class="wlc">
-<svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#1b6ca8"/><rect x="96" y="288" width="72" height="128" rx="8" fill="#fff" opacity=".6"/><rect x="220" y="208" width="72" height="208" rx="8" fill="#fff" opacity=".82"/><rect x="344" y="112" width="72" height="304" rx="8" fill="#fff"/></svg>
+<section id="welcome" class="wl" hidden role="dialog" aria-modal="true" aria-labelledby="wlt">
+<div class="wlc" id="wl1"><svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#1b6ca8"/><rect x="96" y="288" width="72" height="128" rx="8" fill="#fff" opacity=".6"/><rect x="220" y="208" width="72" height="208" rx="8" fill="#fff" opacity=".82"/><rect x="344" y="112" width="72" height="304" rx="8" fill="#fff"/></svg>
 <h2 id="wlt">Welcome to Strata</h2>
-<p class="cap">Create Goals and steps to get there.</p>
+<p class="mu" style="margin:2px 0 8px">Add your contact details to set up your account. These are optional, and you can change them any time in My Account.</p>
 <label class="fld"><span class="mu">Email</span><input id="w-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
 <label class="fld"><span class="mu">Mobile phone</span><input id="w-phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></label>
-<p class="mu" style="margin:6px 0">Optional. These go in your account details on this device, and you can change them any time in My Account.</p>
 <div id="w-err" class="bad mu" style="min-height:1.2em"></div>
+<div class="row" style="margin-top:6px"><button class="p bigb pulse" onclick="welcomeOk()">Ok</button></div>
+</div>
+<div class="wlc" id="wl2" hidden><svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#1b6ca8"/><rect x="96" y="288" width="72" height="128" rx="8" fill="#fff" opacity=".6"/><rect x="220" y="208" width="72" height="208" rx="8" fill="#fff" opacity=".82"/><rect x="344" y="112" width="72" height="304" rx="8" fill="#fff"/></svg>
+<h2>Strata</h2>
+<p class="cap">Create Goals and steps to get there.</p>
 <div class="row" style="margin-top:6px"><button class="p bigb" onclick="finishWelcome(true)">Learn how</button><button class="bigb" onclick="finishWelcome(false)">Skip</button></div>
 </div></section>
 <input type="date" id="dpick" tabindex="-1" aria-hidden="true">
@@ -511,7 +531,7 @@ function closeMenu(){const h=document.querySelector('.hd');if(h&&h.classList.con
 document.addEventListener('click',e=>{const h=document.querySelector('.hd');if(h&&h.classList.contains('open')&&!h.contains(e.target))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeMenus()}});
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.mw')))closeMenus()});
-function show(p){closeMenu();page=p;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='p-'+p);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render()}
+function show(p){closeMenu();page=p;document.body.dataset.page=p;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='p-'+p);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render()}
 function render(){if(!S)return;renderHeader();renderGoals();renderPri();renderWeek();renderAcct();$('s-hier').checked=S.settings.hier}
 function setOpt(k,v){S.settings[k]=v;save();render()}
 
@@ -525,11 +545,12 @@ function renderHeader(){
  $('chips').innerHTML=`<span class="chip"><b>${avg}%</b> overall</span><span class="chip"><b>${done}</b> of ${all.length} steps complete</span><span class="chip"><b>${due}</b> due this week</span>${late?`<span class="chip warn"><b>${late}</b> overdue</span>`:''}`}
 
 /* ---------- Welcome, fit ---------- */
-function showWelcome(){$('w-email').value=S.profile.email||'';$('w-phone').value=S.profile.phone||'';$('w-err').textContent='';$('welcome').hidden=false;setTimeout(()=>{try{$('w-email').focus()}catch(e){}},50)}
-function finishWelcome(learn){const e=$('w-email').value.trim(),p=$('w-phone').value.trim();
+function showWelcome(){$('w-email').value=S.profile.email||'';$('w-phone').value=S.profile.phone||'';$('w-err').textContent='';$('wl1').hidden=false;$('wl2').hidden=true;$('welcome').hidden=false;setTimeout(()=>{try{$('w-email').focus()}catch(e){}},50)}
+function welcomeOk(){const e=$('w-email').value.trim(),p=$('w-phone').value.trim();
  if(e&&!/^\S+@\S+\.\S+$/.test(e)){$('w-err').textContent='That email address does not look right.';return}
  if(p&&p.replace(/\D/g,'').length<7){$('w-err').textContent='That phone number looks too short.';return}
- S.profile.email=e;S.profile.phone=p;S.settings.welcomed=true;save();$('welcome').hidden=true;render();show(learn?'intro':'goals')}
+ S.profile.email=e;S.profile.phone=p;S.settings.welcomed=true;save();renderAcct();$('wl1').hidden=true;$('wl2').hidden=false}
+function finishWelcome(learn){$('welcome').hidden=true;render();show(learn?'intro':'goals')}
 function fit(){const on=!document.body.dataset.fit;document.body.dataset.fit=on?'1':'';document.body.style.zoom=on?String(Math.max(.35,Math.min(1,innerWidth/640))):'';$('fitBtn').textContent=on?'Normal size':'Fit to screen'}
 
 /* ---------- Undo ---------- */
@@ -601,9 +622,14 @@ function tkey(e,g,s){
   if(s<a.length-1&&v.trim()){a.splice(s+1,0,mkStep(''));save();render();const n=$(`ti${g}_${s+1}`);if(n)n.focus()}
   else{save();e.target.blur();renderPri()}
  }else{st.open=true;save();render();const d=$(`sd${g}_${s}`);if(d){d.focus();d.setSelectionRange(d.value.length,d.value.length)}}}
+function sizeTa(t){t.style.height='auto';t.style.height=Math.max(56,t.scrollHeight+2)+'px'}
+function autosize(){document.querySelectorAll('textarea.as').forEach(sizeTa)}
+document.addEventListener('input',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('as'))sizeTa(e.target)});
 function skipS(g,s){const st=S.goals[g].steps[s];st.skip=!st.skip;save();render()}
-function setColor(g,i){S.goals[g].color=i<0?'':PAL[i];save();render()}
-function palHtml(g,gi){return `<div class="mu" style="margin-top:8px">Color</div><div class="pal" role="group" aria-label="Goal color"><button class="sw auto ${g.color?'':'on'}" onclick="setColor(${gi},-1)" title="Automatic color" aria-label="Automatic color"></button>${PAL.map((c,i)=>`<button class="sw ${g.color===c?'on':''}" style="background:${c}" onclick="setColor(${gi},${i})" title="Color ${i+1}" aria-label="Color ${i+1}"></button>`).join('')}</div>`}
+function setColor(g,i){S.goals[g].color=i<0?'':PAL[i];palOpen[S.goals[g].id]=false;save();render()}
+const palOpen={};
+function togPal(gi){const id=S.goals[gi].id;palOpen[id]=!palOpen[id];renderGoals()}
+function palHtml(g,gi){const o=palOpen[g.id];return `<button class="cbtn" onclick="togPal(${gi})" aria-expanded="${!!o}"><span class="dotc" style="background:${gcol(g,gi)}"></span>Change color</button>${o?`<div class="pal" role="group" aria-label="Goal color"><button class="sw auto ${g.color?'':'on'}" onclick="setColor(${gi},-1)" title="Automatic color" aria-label="Automatic color"></button>${PAL.map((c,i)=>`<button class="sw ${g.color===c?'on':''}" style="background:${c}" onclick="setColor(${gi},${i})" title="Color ${i+1}" aria-label="Color ${i+1}"></button>`).join('')}</div>`:''}`}
 const closeMenus=()=>document.querySelectorAll('.mn').forEach(x=>x.hidden=true);
 function togM(id,e){e.stopPropagation();const m=$('mn'+id),was=!m.hidden;closeMenus();m.hidden=was}
 function stepHtml(gi,s,si,last){
@@ -612,14 +638,14 @@ function stepHtml(gi,s,si,last){
  <button class="ib" onclick="addS(${gi},${isL?si-1:si})" title="${isL?'Add step above':'Add step below'}" aria-label="${isL?'Add step above':'Add step below'}">${PL}</button>
  ${isL?'':`<span class="h" title="Click and hold to drag" onmousedown="this.closest('.step').draggable=true" onmouseup="this.closest('.step').draggable=false" ontouchstart="tstart(event,${gi},${si})">⋮⋮</span>`}
  <input type="checkbox" id="cb${id}" ${s.done?'checked':''} ${s.skip?'disabled':''} onchange="stog(${gi},${si})" aria-label="Step complete">
- <span class="tw"><span class="sl">${stepLab(gi,si)}: </span><input class="ti" id="ti${id}" type="text" value="${esc(s.title)}" placeholder="Add a step title" onchange="sset(${gi},${si},'title',this.value)" onkeydown="tkey(event,${gi},${si})" aria-label="Step title"></span>
+ <span class="stt"><span class="sl">${stepLab(gi,si)}: </span><input class="ti" id="ti${id}" type="text" value="${esc(s.title)}" placeholder="Add a step title" onchange="sset(${gi},${si},'title',this.value)" onkeydown="tkey(event,${gi},${si})" aria-label="Step title"></span>
  <button class="tg ${s.desc?'has':''}" onclick="togS(${gi},${si})" aria-expanded="${s.open}" title="Show or hide description" aria-label="Show or hide description">${s.open?'▾':'▸'}</button>
  <span class="pw"><input type="number" id="pc${id}" min="0" max="100" value="${s.pct}" ${s.skip?'disabled':''} style="background:${pbg(s.pct)}" onchange="setPct(${gi},${si},this.value)" aria-label="Percent complete">%</span>
  <span class="dgrp ${s.rule?'has':''} ${late?'late':''}"><input class="dt" type="text" value="${s.date?fmtD(s.date):''}" placeholder="mm/dd/yy" ${s.rule?'readonly tabindex="-1"':''} title="${s.rule?'This date follows a rule':'Type mm/dd/yy, or double-click for a calendar'}" onchange="setDateTxt(${gi},${si},this)" oninput="maskD(event,this)" onkeydown="dkey(event,this)" ondblclick="openPick(${gi},${si},this)" aria-label="Target completion date">
  <span class="lw"><button class="ib ${s.rule?'has':''}" onclick="togR('${s.id}')" ${s.done?'disabled':''} aria-label="Set date relative to another step">${LK}</button><span class="lp">${s.rule?`<b>${refLab(s)}</b><br>${esc(ruleText(s))}`:'Set date relative to another step'}</span></span></span>
  ${isL?'<span class="ib"></span>':`<span class="mw"><button class="ib" onclick="togM('${s.id}',event)" aria-haspopup="true" title="Step options" aria-label="Step options">${HB}</button><div class="mn" id="mn${s.id}" hidden>${s.done?'':`<button onclick="skipS(${gi},${si})">${s.skip?'Restore step':'Skip step'}</button>`}<button class="dg" onclick="delS(${gi},${si})">Delete step</button></div></span>`}</div>
  ${rOpen[s.id]&&!s.done?rulePanel(gi,si,s,ind):''}
- ${s.open?`<div class="sd" style="margin-left:${ind}px"><textarea id="sd${id}" placeholder="Add details" onchange="sset(${gi},${si},'desc',this.value)" aria-label="Step description">${esc(s.desc)}</textarea></div>`:''}</div>`}
+ ${s.open?`<div class="sd" style="margin-left:${ind}px"><textarea class="as" id="sd${id}" placeholder="Add details" onchange="sset(${gi},${si},'desc',this.value)" aria-label="Step description">${esc(s.desc)}</textarea></div>`:''}</div>`}
 function renderGoals(){
  $('hdBtn').textContent=S.settings.hideDone?'Show completed steps':'Hide completed steps';
  $('goals').innerHTML=S.goals.map((g,gi)=>{const p=gp(g),n=S.goals.length;
@@ -630,8 +656,8 @@ function renderGoals(){
  <b class="pc" id="gp${gi}">${p>=100?'✓ ':''}${p}%</b>
  <button class="ib" onclick="mvG(${gi},-1)" ${gi?'':'disabled'} title="Move up" aria-label="Move up">▲</button><button class="ib" onclick="mvG(${gi},1)" ${gi<n-1?'':'disabled'} title="Move down" aria-label="Move down">▼</button><button class="ib" onclick="delG(${gi})" title="Delete goal" aria-label="Delete goal">${TR}</button></div>
  <div class="bar thin"><i id="gb${gi}" style="width:${p}%"></i></div>
- ${g.open?`<textarea style="margin-top:8px" placeholder="Describe this goal" onchange="gset(${gi},'desc',this.value)" aria-label="Goal description">${esc(g.desc)}</textarea>${palHtml(g,gi)}`:''}
- ${g.stepsOpen?`<div class="stl">${g.steps.map((s,si)=>S.settings.hideDone&&s.done?'':stepHtml(gi,s,si,g.steps.length-1)).join('')}${S.settings.hideDone&&g.steps.some(s=>s.done)?`<div class="mu note" style="margin:4px 2px">${g.steps.filter(s=>s.done).length} completed step${g.steps.filter(s=>s.done).length===1?'':'s'} hidden</div>`:''}</div>`:''}</div></div>`}).join('')||'<p class="mu">No goals yet. Add one to get started.</p>'}
+ ${g.open?`<textarea class="as" style="margin-top:8px" placeholder="Describe this goal" onchange="gset(${gi},'desc',this.value)" aria-label="Goal description">${esc(g.desc)}</textarea>${palHtml(g,gi)}`:''}
+ ${g.stepsOpen?`<div class="stl">${g.steps.map((s,si)=>S.settings.hideDone&&s.done?'':stepHtml(gi,s,si,g.steps.length-1)).join('')}${S.settings.hideDone&&g.steps.some(s=>s.done)?`<div class="mu note" style="margin:4px 2px">${g.steps.filter(s=>s.done).length} completed step${g.steps.filter(s=>s.done).length===1?'':'s'} hidden</div>`:''}</div>`:''}</div></div>`}).join('')||'<p class="mu">No goals yet. Add one to get started.</p>';autosize()}
 
 /* ---------- Dragging steps (within and across goals) ---------- */
 const clearMarks=()=>document.querySelectorAll('.dropa,.dropb,.over').forEach(e=>e.classList.remove('dropa','dropb','over'));
