@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25, maximum-scale=5, viewport-fit=cover">
 <meta name="theme-color" content="#0c2540">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Strata">
@@ -251,6 +251,43 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
  .ft{margin-top:6px}.ft .wv{height:22px}.fti{padding:8px 12px 10px;font-size:.7rem}
  .toast{left:12px;right:12px;transform:none;bottom:calc(12px + env(safe-area-inset-bottom))}
 }
+
+/* ---------- v10 ---------- */
+.sr{gap:4px}
+.h{width:18px;margin-right:2px}
+.tw{display:flex;align-items:center;flex:1 1 auto;min-width:0}
+.sl{width:auto;flex:none;font-size:1rem;font-weight:600;white-space:pre}
+.sl.c{width:auto}
+.tw .ti{flex:1 1 auto;min-width:60px;padding-left:2px}
+.step.sk{opacity:.5}.step.sk .ti,.step.sk .sl{font-style:italic;color:var(--mu)}
+.dgrp.late{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:color-mix(in srgb,var(--bad) 45%,var(--ln))}
+.mw{position:relative;display:inline-flex;flex:none}
+.mn{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:150px;background:var(--card);border:1px solid var(--ln);border-radius:10px;box-shadow:var(--sh);padding:4px;display:flex;flex-direction:column}
+.mn button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.mn button:hover{background:var(--bg)}.mn .dg{color:var(--bad)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.sw{width:24px;height:24px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--ln)}
+.sw.on{box-shadow:0 0 0 2px var(--tx)}
+.sw.auto{background:conic-gradient(#2f86c8,#2fb3a3,#e8a93d,#e2566a,#9b7ad1,#2f86c8)}
+.fitb{display:none}
+.wl{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(600px 300px at 50% 0,rgba(31,120,180,.35),transparent 70%),rgba(8,20,32,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.wlc{background:var(--card);border-radius:18px;padding:22px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.45);border-top:4px solid var(--ac)}
+.wlc h2{font-size:1.5rem;margin:6px 0 2px}
+.cap{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-size:1.25rem;margin:0 0 12px;color:var(--ac)}
+.wlc .bigb{flex:1}
+.intro svg{max-width:100%}
+@media (max-width:720px){
+ .hd{left:0}
+ .sc{overflow:visible}
+ .sc>*{min-width:0}
+ .sc>.bar,.sc>textarea,.sc .note{position:static;width:auto}
+ .gcard{min-width:610px}
+ .sd,.rp{position:static;max-width:none}
+ .sr>.tw{flex-shrink:1;min-width:150px}
+ .fitb{display:inline-flex}
+ .tbar .fitb{flex:none}
+}
+@media (pointer:coarse){.sw{width:30px;height:30px}}
 </style></head><body>
 
 <section id="first" hidden style="max-width:520px;margin:12vh auto;padding:16px"><h1>Welcome</h1><p>Choose a folder where Strata will save your data. A folder in Documents or OneDrive works well.</p><button class="p" onclick="pick()">Choose folder</button></section>
@@ -258,12 +295,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 <div id="main" hidden class="shell">
 <header class="hd"><svg class="scene" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#9fd0ff" stop-opacity=".22"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient></defs>
 <circle class="sun" cx="1010" cy="78" r="150" fill="url(#sunG)"/><circle cx="1010" cy="78" r="30" fill="#fff" fill-opacity=".16"/><circle cx="1010" cy="78" r="190" fill="none" stroke="#fff" stroke-opacity=".06"/><circle cx="1010" cy="78" r="250" fill="none" stroke="#fff" stroke-opacity=".04"/><circle cx="683" cy="27" r="1.0" fill="#fff" fill-opacity="0.33" class="tw" style="animation-delay:4.1s"/><circle cx="212" cy="54" r="1.1" fill="#fff" fill-opacity="0.8"/><circle cx="459" cy="12" r="0.7" fill="#fff" fill-opacity="0.53"/><circle cx="512" cy="19" r="1.1" fill="#fff" fill-opacity="0.33" class="tw" style="animation-delay:2.8s"/><circle cx="477" cy="88" r="1.2" fill="#fff" fill-opacity="0.82"/><circle cx="832" cy="14" r="1.5" fill="#fff" fill-opacity="0.33"/><circle cx="292" cy="45" r="1.0" fill="#fff" fill-opacity="0.6" class="tw" style="animation-delay:2.9s"/><circle cx="1167" cy="95" r="0.8" fill="#fff" fill-opacity="0.62"/><circle cx="404" cy="55" r="0.7" fill="#fff" fill-opacity="0.69"/><circle cx="1175" cy="15" r="1.2" fill="#fff" fill-opacity="0.57" class="tw" style="animation-delay:2.7s"/><circle cx="663" cy="67" r="1.1" fill="#fff" fill-opacity="0.55"/><circle cx="633" cy="39" r="1.3" fill="#fff" fill-opacity="0.68"/><circle cx="519" cy="18" r="1.1" fill="#fff" fill-opacity="0.59" class="tw" style="animation-delay:4.4s"/><circle cx="939" cy="44" r="1.1" fill="#fff" fill-opacity="0.34"/><circle cx="1068" cy="61" r="0.7" fill="#fff" fill-opacity="0.49"/><circle cx="1021" cy="61" r="0.6" fill="#fff" fill-opacity="0.67" class="tw" style="animation-delay:3.8s"/><circle cx="662" cy="51" r="1.2" fill="#fff" fill-opacity="0.63"/><circle cx="954" cy="16" r="1.4" fill="#fff" fill-opacity="0.82"/><circle cx="990" cy="97" r="1.2" fill="#fff" fill-opacity="0.33" class="tw" style="animation-delay:3.5s"/><circle cx="932" cy="44" r="1.2" fill="#fff" fill-opacity="0.79"/><circle cx="730" cy="10" r="1.4" fill="#fff" fill-opacity="0.5"/><circle cx="259" cy="71" r="0.7" fill="#fff" fill-opacity="0.72" class="tw" style="animation-delay:0.6s"/><circle cx="527" cy="58" r="1.0" fill="#fff" fill-opacity="0.78"/><circle cx="185" cy="29" r="1.0" fill="#fff" fill-opacity="0.6"/><circle cx="300" cy="63" r="1.4" fill="#fff" fill-opacity="0.45" class="tw" style="animation-delay:2.1s"/><circle cx="754" cy="95" r="1.4" fill="#fff" fill-opacity="0.83"/><circle cx="329" cy="18" r="0.8" fill="#fff" fill-opacity="0.43"/><circle cx="497" cy="9" r="1.0" fill="#fff" fill-opacity="0.62" class="tw" style="animation-delay:1.3s"/><circle cx="28" cy="26" r="1.0" fill="#fff" fill-opacity="0.5"/><circle cx="1179" cy="48" r="1.5" fill="#fff" fill-opacity="0.68"/><circle cx="1075" cy="87" r="1.2" fill="#fff" fill-opacity="0.71" class="tw" style="animation-delay:2.3s"/><circle cx="1165" cy="58" r="1.0" fill="#fff" fill-opacity="0.52"/><circle cx="1006" cy="89" r="1.0" fill="#fff" fill-opacity="0.4"/><circle cx="447" cy="64" r="0.7" fill="#fff" fill-opacity="0.49" class="tw" style="animation-delay:0.3s"/></svg><div class="hdi"><div class="top"><div class="brand"><svg width="42" height="42" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#fff" fill-opacity=".14"/><rect x="96" y="288" width="72" height="128" rx="8" fill="#fff" opacity=".6"/><rect x="220" y="208" width="72" height="208" rx="8" fill="#fff" opacity=".82"/><rect x="344" y="112" width="72" height="304" rx="8" fill="#fff"/></svg><div><h1>Strata</h1><div class="tag">STEP BY STEP, LAYER BY LAYER</div></div></div><button class="hb" id="hb" onclick="togMenu()" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="menu" id="menu"><nav id="nav" aria-label="Pages"><button class="nb" data-p="goals" onclick="show('goals')" title="Goals" aria-label="Goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg><span class="l">Goals</span></button><button class="nb" data-p="pri" onclick="show('pri')" title="Priorities" aria-label="Priorities"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="l">Priorities</span><span class="bd" id="bd" hidden></span></button><button class="nb" data-p="week" onclick="show('week')" title="This week" aria-label="This week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="l">This week</span></button><button class="nb" data-p="tips" onclick="show('tips')" title="Tips" aria-label="Tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span class="l">Tips</span></button><button class="nb" data-p="set" onclick="show('set')" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="l">Settings</span></button><button class="nb" data-p="acct" onclick="show('acct')" title="My Account" aria-label="My Account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="l">My Account</span></button></nav><div class="hrow2"><div class="greet" id="greet"></div><div class="chips" id="chips"></div></div></div></div>
+<div class="menu" id="menu"><nav id="nav" aria-label="Pages"><button class="nb" data-p="goals" onclick="show('goals')" title="Goals" aria-label="Goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></svg><span class="l">Goals</span></button><button class="nb" data-p="pri" onclick="show('pri')" title="Priorities" aria-label="Priorities"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="l">Priorities</span><span class="bd" id="bd" hidden></span></button><button class="nb" data-p="week" onclick="show('week')" title="This week" aria-label="This week"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="l">This week</span></button><button class="nb" data-p="intro" onclick="show('intro')" title="Intro" aria-label="Intro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span class="l">Intro</span></button><button class="nb" data-p="tips" onclick="show('tips')" title="Tips" aria-label="Tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span class="l">Tips</span></button><button class="nb" data-p="set" onclick="show('set')" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span class="l">Settings</span></button><button class="nb" data-p="acct" onclick="show('acct')" title="My Account" aria-label="My Account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="l">My Account</span></button></nav><div class="hrow2"><div class="greet" id="greet"></div><div class="chips" id="chips"></div></div></div></div>
 <svg class="ridge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 L70 6 L122 36 L200 5 L250 35 L343 24 L393 38 L483 17 L524 41 L613 7 L663 40 L758 20 L800 36 L888 12 L923 35 L988 6 L1024 38 L1080 16 L1130 40 L1200 12 L1200 41 L1200 60 L0 60Z" fill="#fff" fill-opacity=".07"/><path d="M0 42 L73 20 L117 46 L199 28 L234 48 L311 19 L361 46 L417 31 L461 44 L515 32 L562 48 L647 33 L696 45 L769 29 L818 42 L896 32 L927 42 L984 27 L1033 42 L1107 24 L1151 46 L1200 18 L1200 47 L1200 60 L0 60Z" fill="#fff" fill-opacity=".12"/><path d="M0 44C180 30 360 54 560 42S940 30 1200 46V60H0Z" class="wb"/></svg></header>
 <main>
 
 <section id="p-goals">
-<div class="row tbar"><button class="p bigb" onclick="addG()">Add goal</button><span class="sep"></span><button onclick="allG(true)">Expand all</button><button onclick="allG(false)">Collapse all</button><button id="hdBtn" onclick="togHide()">Hide completed steps</button></div>
+<div class="row tbar"><button class="p bigb" onclick="addG()">Add goal</button><span class="sep"></span><button onclick="allG(true)">Expand all</button><button onclick="allG(false)">Collapse all</button><button id="hdBtn" onclick="togHide()">Hide completed steps</button><button id="fitBtn" class="fitb" onclick="fit()">Fit to screen</button></div>
 <div id="goals"></div>
 </section>
 
@@ -291,6 +328,21 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 <div class="mu" style="margin-top:8px">Focus for next week</div><textarea id="next" oninput="rv('next',this.value)"></textarea>
 <div class="mu" style="margin-top:8px">How did the week feel? (1–5)</div><div class="row rt" id="rate"></div></div>
 <div class="card"><h2>Last 8 weeks: share of tasks done</h2><p class="mu" style="margin:0 0 8px">Bar height shows how many tasks and steps fall in that week. A darker color means a larger share was completed. Labels show completed/total and the percentage.</p><div class="hist" id="hist"></div></div>
+</section>
+
+<section id="p-intro" class="intro" hidden>
+<h2 class="pt">Intro</h2>
+<p class="mu" style="margin:6px 0 0">How Strata works, in a few minutes.</p>
+<div class="card tip" style="--gc:#2f86c8"><div class="tt"><h2>The big idea</h2><p>Big goals feel far away because the path to them is unclear. Strata turns each goal into a short, ordered list of steps, like stepping stones between where you are and where you want to be. You always see what comes next, and every step you finish moves the goal forward.</p></div><svg width="260" height="130" viewBox="0 0 260 130" role="img" aria-label="Stepping stones along a dashed path to a flag"><path class="sm" d="M20 104C70 104 70 64 118 72S170 100 205 62" fill="none" stroke-width="2.5" stroke-dasharray="5 5"/><g class="fa"><circle cx="30" cy="102" r="13" fill-opacity=".35"/><circle cx="100" cy="72" r="13" fill-opacity=".55"/><circle cx="165" cy="88" r="13" fill-opacity=".75"/><circle cx="215" cy="58" r="13"/></g><g class="ft" font-size="12" font-weight="700" text-anchor="middle"><text x="30" y="106">1</text><text x="100" y="76">2</text><text x="165" y="92">3</text></g><g fill="#fff" font-size="13" font-weight="700" text-anchor="middle"><text x="215" y="63">✓</text></g><line class="sm" x1="244" y1="20" x2="244" y2="112" stroke-width="3"/><path class="fa" d="M244 20h18l-5 8 5 8h-18z"/></svg></div>
+<div class="card tip" style="--gc:#2fb3a3"><div class="tt"><h2>1. Create a goal</h2><p>Open <b>Goals</b> and choose <b>Add goal</b>. Give it a title. Open the arrow beside the percentage to describe why the goal matters and to pick one of 40 colors.</p></div></div>
+<div class="card tip" style="--gc:#e8a93d"><div class="tt"><h2>2. Add the steps to get there</h2><p>Every goal has a last step called <b>Complete</b>, which means the goal is done. Type a title for a step and press <b>Enter</b> to create the next step right below it. Keep going until the whole path is mapped.</p><ul><li>Use the <b>+</b> button at the left of a row to add a step.</li><li>Drag the <b>⋮⋮</b> handle to reorder steps, or move them to another goal.</li><li>Press <b>Tab</b> in a title to add details to that step.</li></ul></div></div>
+<div class="card tip" style="--gc:#5fb35f"><div class="tt"><h2>3. Put dates on the steps</h2><p>Type a date as <b>mm/dd/yy</b>. Or use the link icon to tie a step to another one, such as "10 days before closing." When the other date moves, the linked date moves with it, and finishing a step locks its date in. A faint red date means the step is late.</p></div></div>
+<div class="card tip" style="--gc:#9b7ad1"><div class="tt"><h2>4. Track your progress</h2><p>Check a step when it is done, or type a percentage as you go. Each goal fills in automatically. Open the <b>☰</b> menu at the end of a step to <b>skip</b> a step that no longer applies. A skipped step is greyed out and removed from the totals. The same menu has <b>Delete</b>.</p></div></div>
+<div class="card tip" style="--gc:#e2566a"><div class="tt"><h2>5. Decide what to do next</h2><p><b>Priorities</b> shows the next steps from each goal. Goals are ranked in the order they appear on the Goals page, so move your most important goal to the top.</p></div></div>
+<div class="card tip" style="--gc:#2f86c8"><div class="tt"><h2>6. Check in each week</h2><p>On <b>This week</b>, add a few tasks, tick them off, and write a short review. The chart shows how much of each week's work you finished.</p></div></div>
+<div class="card tip" style="--gc:#2fb3a3"><div class="tt"><h2>7. Keep learning</h2><p>The <b>Tips</b> page explains proven ways to set and reach goals, such as SMART goals and OKRs.</p></div></div>
+<div class="card tip" style="--gc:#e8a93d"><div class="tt"><h2>How it comes together</h2><p>Plan the path on Goals. Let Priorities point to your next step. Do the work and log it on This week. Then review, adjust the steps, and repeat. A clear plan, one small step at a time.</p></div><svg width="100%" style="max-width:430px" viewBox="0 0 400 110" role="img" aria-label="A cycle: Goals, Priorities, This week, Review"><g class="fa"><rect x="4" y="30" width="84" height="40" rx="10" fill-opacity=".25"/><rect x="108" y="30" width="84" height="40" rx="10" fill-opacity=".4"/><rect x="212" y="30" width="84" height="40" rx="10" fill-opacity=".55"/><rect x="316" y="30" width="80" height="40" rx="10" fill-opacity=".7"/></g><g class="ft" font-size="12" font-weight="700" text-anchor="middle"><text x="46" y="54">Goals</text><text x="150" y="54">Priorities</text><text x="254" y="54">This week</text><text x="356" y="54">Review</text></g><g class="sm" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M90 50h16M194 50h16M298 50h16M356 72v24H46V72"/><path d="M102 45l5 5-5 5M206 45l5 5-5 5M310 45l5 5-5 5M41 79l5-7 5 7"/></g></svg></div>
+<div class="row" style="margin:10px 0"><button class="p bigb" onclick="show('goals')">Go to my goals</button></div>
 </section>
 
 <section id="p-tips" hidden>
@@ -385,6 +437,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 <div class="card"><h2>Step numbering</h2>
 <label class="row"><input type="checkbox" id="s-hier" onchange="setOpt('hier',this.checked)"> Include the goal number in step numbers (1.1, 1.2, 2.1 and so on)</label>
 <p class="mu">Applies to the Goals and Priorities pages. When this is off, steps are numbered 1, 2, 3 within each goal. The last step of every goal is always labeled Complete.</p></div>
+<div class="card"><h2>Welcome screen</h2><button onclick="showWelcome()">Show the welcome screen again</button></div>
 </section>
 
 <section id="p-acct" hidden>
@@ -415,6 +468,16 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
 </main>
 <footer class="ft"><svg class="wv" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="f1" d="M0 26C200 8 400 40 600 24S1000 6 1200 24V60H0Z"/><path class="f2" d="M0 32C180 18 380 46 600 32S1000 16 1200 34V60H0Z"/><path class="f4" d="M0 40C220 30 420 52 640 40S1020 28 1200 42V60H0Z"/><path class="f3" d="M0 48C200 40 440 58 660 48S1020 38 1200 50V60H0Z"/></svg><div class="fti"><span>STRATA · ONE STEP AT A TIME</span><svg class="fos" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><polyline points="17.5,17.0 17.6,17.1 17.6,17.1 17.6,17.2 17.7,17.3 17.7,17.4 17.7,17.5 17.7,17.6 17.6,17.8 17.6,17.9 17.5,18.0 17.4,18.1 17.3,18.2 17.2,18.3 17.0,18.3 16.9,18.4 16.7,18.4 16.5,18.5 16.4,18.5 16.2,18.4 16.0,18.4 15.8,18.3 15.6,18.2 15.5,18.1 15.3,17.9 15.1,17.8 15.0,17.6 14.9,17.4 14.8,17.1 14.7,16.9 14.7,16.6 14.7,16.4 14.7,16.1 14.8,15.8 14.9,15.6 15.0,15.3 15.2,15.0 15.4,14.8 15.6,14.6 15.8,14.4 16.1,14.2 16.4,14.1 16.7,14.0 17.1,13.9 17.4,13.9 17.8,13.9 18.1,13.9 18.5,14.0 18.8,14.1 19.2,14.3 19.5,14.5 19.8,14.8 20.1,15.1 20.3,15.4 20.5,15.7 20.7,16.1 20.9,16.5 20.9,16.9 21.0,17.4 21.0,17.8 20.9,18.3 20.8,18.7 20.7,19.2 20.4,19.6 20.2,20.0 19.9,20.4 19.5,20.7 19.1,21.0 18.7,21.3 18.2,21.5 17.7,21.7 17.2,21.8 16.7,21.8 16.1,21.8 15.6,21.8 15.1,21.6 14.5,21.5 14.0,21.2 13.5,20.9 13.1,20.5 12.7,20.1 12.3,19.7 12.0,19.2 11.7,18.6 11.5,18.0 11.4,17.4 11.3,16.8 11.3,16.2 11.4,15.5 11.5,14.9 11.7,14.3 12.0,13.7 12.3,13.1 12.8,12.6 13.2,12.1 13.8,11.7 14.3,11.3 15.0,11.0 15.6,10.7 16.3,10.5 17.0,10.5 17.8,10.4 18.5,10.5 19.2,10.6 19.9,10.9 20.6,11.2 21.3,11.6 21.9,12.0 22.4,12.5 22.9,13.1 23.4,13.8 23.8,14.5 24.1,15.2 24.3,16.0 24.4,16.8 24.4,17.6 24.4,18.4 24.2,19.3 24.0,20.1 23.7,20.8 23.3,21.6 22.8,22.3 22.2,22.9 21.5,23.5 20.8,24.0 20.0,24.5 19.2,24.8 18.4,25.1 17.5,25.2 16.6,25.3 15.6,25.3 14.7,25.1 13.8,24.9 13.0,24.5 12.1,24.1 11.3,23.6 10.6,22.9 9.9,22.2 9.4,21.5 8.9,20.6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round"/></svg><span id="warn" class="bad"></span></div></footer></div>
+<section id="welcome" class="wl" hidden role="dialog" aria-modal="true" aria-labelledby="wlt"><div class="wlc">
+<svg width="44" height="44" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#1b6ca8"/><rect x="96" y="288" width="72" height="128" rx="8" fill="#fff" opacity=".6"/><rect x="220" y="208" width="72" height="208" rx="8" fill="#fff" opacity=".82"/><rect x="344" y="112" width="72" height="304" rx="8" fill="#fff"/></svg>
+<h2 id="wlt">Welcome to Strata</h2>
+<p class="cap">Create Goals and steps to get there.</p>
+<label class="fld"><span class="mu">Email</span><input id="w-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label class="fld"><span class="mu">Mobile phone</span><input id="w-phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555"></label>
+<p class="mu" style="margin:6px 0">Optional. These go in your account details on this device, and you can change them any time in My Account.</p>
+<div id="w-err" class="bad mu" style="min-height:1.2em"></div>
+<div class="row" style="margin-top:6px"><button class="p bigb" onclick="finishWelcome(true)">Learn how</button><button class="bigb" onclick="finishWelcome(false)">Skip</button></div>
+</div></section>
 <input type="date" id="dpick" tabindex="-1" aria-hidden="true">
 <div class="toast" id="toast" hidden role="status"><span id="tmsg"></span><button onclick="undo()">Undo</button></div>
 
@@ -426,24 +489,28 @@ const TR='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="cu
 const PL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 const LK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
 const GC=['#2f86c8','#2fb3a3','#e8a93d','#9b7ad1','#e2566a','#5fb35f'];
+const PAL=(()=>{const a=[];[0,18,32,46,60,90,125,150,172,190,205,220,240,262,282,305,325,345].forEach(h=>{a.push(`hsl(${h} 62% 44%)`);a.push(`hsl(${h} 78% 60%)`)});['hsl(215 16% 40%)','hsl(215 12% 22%)','hsl(28 30% 38%)','hsl(210 10% 68%)'].forEach(c=>a.push(c));return a})();
+const gcol=(g,gi)=>g.color||GC[gi%GC.length];
+const HB='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 const mkStep=(t,d)=>({id:uid(),title:t||'',desc:'',date:d||'',pct:0,done:false,open:false,rule:null});
-function norm(d){d.weeks=d.weeks||{};d.goals=d.goals||[];d.settings=Object.assign({hier:true,hideDone:false},d.settings||{});
+function norm(d){d.weeks=d.weeks||{};d.goals=d.goals||[];d.settings=Object.assign({hier:true,hideDone:false,welcomed:false},d.settings||{});
  d.profile=Object.assign({name:'',email:'',phone:'',tz:'',photo:''},d.profile||{});
- d.goals.forEach(g=>{g.id=g.id||uid();g.name=g.name||'';g.desc=g.desc||'';g.open=!!g.open;if(typeof g.stepsOpen!=='boolean')g.stepsOpen=g.open;
+ d.goals.forEach(g=>{g.id=g.id||uid();g.color=/^hsl\(\d+ \d+% \d+%\)$/.test(g.color||'')?g.color:'';g.name=g.name||'';g.desc=g.desc||'';g.open=!!g.open;if(typeof g.stepsOpen!=='boolean')g.stepsOpen=g.open;
  if(!Array.isArray(g.steps)||!g.steps.length)g.steps=[mkStep(''),mkStep(g.ms||'',g.target||'')];
- g.steps.forEach(s=>{s.id=s.id||uid();s.title=s.title||'';s.desc=s.desc||'';s.date=s.date||'';if(typeof s.pct!=='number')s.pct=s.done?100:0;s.done=s.pct>=100;s.open=!!s.open;if(s.done||!s.rule||!s.rule.id)s.rule=null})});return d}
+ g.steps.forEach(s=>{s.id=s.id||uid();s.title=s.title||'';s.desc=s.desc||'';s.date=s.date||'';if(typeof s.pct!=='number')s.pct=s.done?100:0;s.done=s.pct>=100;s.open=!!s.open;s.skip=!!s.skip&&!s.done;if(s.done||!s.rule||!s.rule.id)s.rule=null})});return d}
 const seed=()=>norm({goals:[{id:'g1',name:'My first goal',open:true,stepsOpen:true}],weeks:{}});
 let S=null,page='goals',cur=mon(new Date()),drag=null,dropAt=null,snap=null,tt,rOpen={},device='';
 
 let tm;function save(){recalc();clearTimeout(tm);tm=setTimeout(async()=>{let ok=false;try{ok=await api.save(JSON.stringify(S))}catch(e){}$('warn').textContent=ok?'':'Could not save. Check that the folder still exists.'},300)}
 function exp(){const a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(S));a.download='strata-backup.json';a.click()}
 function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=norm(JSON.parse(r.result));if(confirm('Replace your current data with this file?')){S=n;save();render()}}catch(e){alert('That file could not be read.')}};r.readAsText(f);el.value=''}
-function wipe(){if(!confirm('Delete ALL goals, steps, weekly tasks, and profile information from this device? This cannot be undone.'))return;if(!confirm('Are you sure? Everything will be erased.'))return;S=seed();save();render()}
+function wipe(){if(!confirm('Delete ALL goals, steps, weekly tasks, and profile information from this device? This cannot be undone.'))return;if(!confirm('Are you sure? Everything will be erased.'))return;S=seed();save();render();showWelcome()}
 
 function togMenu(){const h=document.querySelector('.hd'),o=!h.classList.contains('open');h.classList.toggle('open',o);$('hb').setAttribute('aria-expanded',String(o))}
 function closeMenu(){const h=document.querySelector('.hd');if(h&&h.classList.contains('open')){h.classList.remove('open');$('hb').setAttribute('aria-expanded','false')}}
 document.addEventListener('click',e=>{const h=document.querySelector('.hd');if(h&&h.classList.contains('open')&&!h.contains(e.target))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeMenus()}});
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('.mw')))closeMenus()});
 function show(p){closeMenu();page=p;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='p-'+p);document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render()}
 function render(){if(!S)return;renderHeader();renderGoals();renderPri();renderWeek();renderAcct();$('s-hier').checked=S.settings.hier}
 function setOpt(k,v){S.settings[k]=v;save();render()}
@@ -451,11 +518,19 @@ function setOpt(k,v){S.settings[k]=v;save();render()}
 function renderHeader(){
  const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening',nm=(S.profile.name||'').trim().split(/\s+/)[0];
  $('greet').innerHTML=`${g}${nm?', '+esc(nm):''}<small>${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</small>`;
- const all=[];S.goals.forEach(g=>g.steps.forEach(s=>all.push(s)));
+ const all=[];S.goals.forEach(g=>g.steps.forEach(s=>{if(!s.skip)all.push(s)}));
  const avg=all.length?Math.round(all.reduce((a,s)=>a+s.pct,0)/all.length):0,done=all.filter(s=>s.done).length;
  const t=iso(new Date()),e=new Date(mon(new Date()));e.setDate(e.getDate()+6);const b=iso(e);
  const due=all.filter(s=>!s.done&&s.date&&s.date>=t&&s.date<=b).length,late=all.filter(s=>!s.done&&s.date&&s.date<t).length;
  $('chips').innerHTML=`<span class="chip"><b>${avg}%</b> overall</span><span class="chip"><b>${done}</b> of ${all.length} steps complete</span><span class="chip"><b>${due}</b> due this week</span>${late?`<span class="chip warn"><b>${late}</b> overdue</span>`:''}`}
+
+/* ---------- Welcome, fit ---------- */
+function showWelcome(){$('w-email').value=S.profile.email||'';$('w-phone').value=S.profile.phone||'';$('w-err').textContent='';$('welcome').hidden=false;setTimeout(()=>{try{$('w-email').focus()}catch(e){}},50)}
+function finishWelcome(learn){const e=$('w-email').value.trim(),p=$('w-phone').value.trim();
+ if(e&&!/^\S+@\S+\.\S+$/.test(e)){$('w-err').textContent='That email address does not look right.';return}
+ if(p&&p.replace(/\D/g,'').length<7){$('w-err').textContent='That phone number looks too short.';return}
+ S.profile.email=e;S.profile.phone=p;S.settings.welcomed=true;save();$('welcome').hidden=true;render();show(learn?'intro':'goals')}
+function fit(){const on=!document.body.dataset.fit;document.body.dataset.fit=on?'1':'';document.body.style.zoom=on?String(Math.max(.35,Math.min(1,innerWidth/640))):'';$('fitBtn').textContent=on?'Normal size':'Fit to screen'}
 
 /* ---------- Undo ---------- */
 function remember(msg){snap=JSON.stringify(S.goals);$('tmsg').textContent=msg;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;snap=null},8000)}
@@ -498,12 +573,13 @@ function rulePanel(g,s,st,ind){const id=g+'_'+s,r=st.rule;let o='';
  <button class="p" onclick="applyRule(${g},${s})">Apply</button>${r?`<button onclick="clearRule(${g},${s})">Remove rule</button>`:''}<button onclick="togR('${st.id}')">Close</button></div>`}
 
 /* ---------- Goals and steps ---------- */
-const gp=g=>Math.round(g.steps.reduce((a,s)=>a+s.pct,0)/g.steps.length);
+const live=g=>g.steps.filter(s=>!s.skip);
+const gp=g=>{const a=live(g);return a.length?Math.round(a.reduce((x,s)=>x+s.pct,0)/a.length):0};
 const pbg=p=>`linear-gradient(90deg,var(--gcf,var(--acf)) ${p}%,var(--card) ${p}%)`;
 const stepLab=(gi,si)=>si===S.goals[gi].steps.length-1?'Complete':S.settings.hier?`${gi+1}.${si+1}`:String(si+1);
 function gset(g,f,v){S.goals[g][f]=v;save();if(f==='name'){renderPri();renderWeek()}}
 function sset(g,s,f,v){S.goals[g].steps[s][f]=v;save();if(f==='date'){renderGoals();renderPri();renderHeader()}else if(f==='title')renderPri()}
-function setPct(g,s,v){v=Math.max(0,Math.min(100,Math.round(+v||0)));const st=S.goals[g].steps[s],had=!!st.rule;recalc();st.pct=v;st.done=v>=100;if(st.done)st.rule=null;save();if(had&&st.done)render();else refresh(g,s)}
+function setPct(g,s,v){if(S.goals[g].steps[s].skip)return;v=Math.max(0,Math.min(100,Math.round(+v||0)));const st=S.goals[g].steps[s],had=!!st.rule;recalc();st.pct=v;st.done=v>=100;if(st.done)st.rule=null;save();if(had&&st.done)render();else refresh(g,s)}
 function stog(g,s){setPct(g,s,S.goals[g].steps[s].done?0:100)}
 function refresh(g,s){const G=S.goals[g],p=gp(G),st=G.steps[s],set=(id,fn)=>{const e=$(id);if(e)fn(e)};
  set('gp'+g,e=>e.textContent=(p>=100?'✓ ':'')+p+'%');set('gb'+g,e=>e.style.width=p+'%');
@@ -525,31 +601,36 @@ function tkey(e,g,s){
   if(s<a.length-1&&v.trim()){a.splice(s+1,0,mkStep(''));save();render();const n=$(`ti${g}_${s+1}`);if(n)n.focus()}
   else{save();e.target.blur();renderPri()}
  }else{st.open=true;save();render();const d=$(`sd${g}_${s}`);if(d){d.focus();d.setSelectionRange(d.value.length,d.value.length)}}}
+function skipS(g,s){const st=S.goals[g].steps[s];st.skip=!st.skip;save();render()}
+function setColor(g,i){S.goals[g].color=i<0?'':PAL[i];save();render()}
+function palHtml(g,gi){return `<div class="mu" style="margin-top:8px">Color</div><div class="pal" role="group" aria-label="Goal color"><button class="sw auto ${g.color?'':'on'}" onclick="setColor(${gi},-1)" title="Automatic color" aria-label="Automatic color"></button>${PAL.map((c,i)=>`<button class="sw ${g.color===c?'on':''}" style="background:${c}" onclick="setColor(${gi},${i})" title="Color ${i+1}" aria-label="Color ${i+1}"></button>`).join('')}</div>`}
+const closeMenus=()=>document.querySelectorAll('.mn').forEach(x=>x.hidden=true);
+function togM(id,e){e.stopPropagation();const m=$('mn'+id),was=!m.hidden;closeMenus();m.hidden=was}
 function stepHtml(gi,s,si,last){
- const isL=si===last,id=gi+'_'+si,ind=isL?20:54;
- return `<div class="step ${s.done?'d':''}" id="st${id}" ondragstart="dstart(event,${gi},${si})" ondragover="dover(event,${gi},${si})" ondrop="ddrop(event)" ondragend="dend()"><div class="sr">
+ const isL=si===last,id=gi+'_'+si,ind=isL?50:74,late=s.date&&s.date<iso(new Date())&&!s.done&&!s.skip;
+ return `<div class="step ${s.done?'d':''} ${s.skip?'sk':''}" id="st${id}" ondragstart="dstart(event,${gi},${si})" ondragover="dover(event,${gi},${si})" ondrop="ddrop(event)" ondragend="dend()"><div class="sr">
+ <button class="ib" onclick="addS(${gi},${isL?si-1:si})" title="${isL?'Add step above':'Add step below'}" aria-label="${isL?'Add step above':'Add step below'}">${PL}</button>
  ${isL?'':`<span class="h" title="Click and hold to drag" onmousedown="this.closest('.step').draggable=true" onmouseup="this.closest('.step').draggable=false" ontouchstart="tstart(event,${gi},${si})">⋮⋮</span>`}
- <input type="checkbox" id="cb${id}" ${s.done?'checked':''} onchange="stog(${gi},${si})" aria-label="Step complete">
- <span class="sl ${isL?'c':''}">${stepLab(gi,si)}</span>
- <input class="ti" id="ti${id}" type="text" value="${esc(s.title)}" placeholder="Add a step title" onchange="sset(${gi},${si},'title',this.value)" onkeydown="tkey(event,${gi},${si})" aria-label="Step title">
+ <input type="checkbox" id="cb${id}" ${s.done?'checked':''} ${s.skip?'disabled':''} onchange="stog(${gi},${si})" aria-label="Step complete">
+ <span class="tw"><span class="sl">${stepLab(gi,si)}: </span><input class="ti" id="ti${id}" type="text" value="${esc(s.title)}" placeholder="Add a step title" onchange="sset(${gi},${si},'title',this.value)" onkeydown="tkey(event,${gi},${si})" aria-label="Step title"></span>
  <button class="tg ${s.desc?'has':''}" onclick="togS(${gi},${si})" aria-expanded="${s.open}" title="Show or hide description" aria-label="Show or hide description">${s.open?'▾':'▸'}</button>
- <span class="pw"><input type="number" id="pc${id}" min="0" max="100" value="${s.pct}" style="background:${pbg(s.pct)}" onchange="setPct(${gi},${si},this.value)" aria-label="Percent complete">%</span>
- <span class="dgrp ${s.rule?'has':''}"><input class="dt" type="text" value="${s.date?fmtD(s.date):''}" placeholder="mm/dd/yy" ${s.rule?'readonly tabindex="-1"':''} title="${s.rule?'This date follows a rule':'Type mm/dd/yy, or double-click for a calendar'}" onchange="setDateTxt(${gi},${si},this)" oninput="maskD(event,this)" onkeydown="dkey(event,this)" ondblclick="openPick(${gi},${si},this)" aria-label="Target completion date">
+ <span class="pw"><input type="number" id="pc${id}" min="0" max="100" value="${s.pct}" ${s.skip?'disabled':''} style="background:${pbg(s.pct)}" onchange="setPct(${gi},${si},this.value)" aria-label="Percent complete">%</span>
+ <span class="dgrp ${s.rule?'has':''} ${late?'late':''}"><input class="dt" type="text" value="${s.date?fmtD(s.date):''}" placeholder="mm/dd/yy" ${s.rule?'readonly tabindex="-1"':''} title="${s.rule?'This date follows a rule':'Type mm/dd/yy, or double-click for a calendar'}" onchange="setDateTxt(${gi},${si},this)" oninput="maskD(event,this)" onkeydown="dkey(event,this)" ondblclick="openPick(${gi},${si},this)" aria-label="Target completion date">
  <span class="lw"><button class="ib ${s.rule?'has':''}" onclick="togR('${s.id}')" ${s.done?'disabled':''} aria-label="Set date relative to another step">${LK}</button><span class="lp">${s.rule?`<b>${refLab(s)}</b><br>${esc(ruleText(s))}`:'Set date relative to another step'}</span></span></span>
- ${isL?`<button class="ib" onclick="addS(${gi},${si-1})" title="Add step above" aria-label="Add step above">${PL}</button><span class="ib"></span>`:`<button class="ib" onclick="addS(${gi},${si})" title="Add step below" aria-label="Add step below">${PL}</button><button class="ib" onclick="delS(${gi},${si})" title="Delete step" aria-label="Delete step">${TR}</button>`}</div>
+ ${isL?'<span class="ib"></span>':`<span class="mw"><button class="ib" onclick="togM('${s.id}',event)" aria-haspopup="true" title="Step options" aria-label="Step options">${HB}</button><div class="mn" id="mn${s.id}" hidden>${s.done?'':`<button onclick="skipS(${gi},${si})">${s.skip?'Restore step':'Skip step'}</button>`}<button class="dg" onclick="delS(${gi},${si})">Delete step</button></div></span>`}</div>
  ${rOpen[s.id]&&!s.done?rulePanel(gi,si,s,ind):''}
  ${s.open?`<div class="sd" style="margin-left:${ind}px"><textarea id="sd${id}" placeholder="Add details" onchange="sset(${gi},${si},'desc',this.value)" aria-label="Step description">${esc(s.desc)}</textarea></div>`:''}</div>`}
 function renderGoals(){
  $('hdBtn').textContent=S.settings.hideDone?'Show completed steps':'Hide completed steps';
  $('goals').innerHTML=S.goals.map((g,gi)=>{const p=gp(g),n=S.goals.length;
- return `<div class="card gcard ${p>=100?'g100':''}" style="--gc:${GC[gi%GC.length]}" ondragover="cover(event,${gi})" ondrop="ddrop(event)" data-g="${gi}"><div class="sc"><div class="gh">
+ return `<div class="card gcard ${p>=100&&live(g).length?'g100':''}" style="--gc:${gcol(g,gi)}" ondragover="cover(event,${gi})" ondrop="ddrop(event)" data-g="${gi}"><div class="sc"><div class="gh">
  <button class="tg" onclick="togSteps(${gi})" aria-expanded="${g.stepsOpen}" title="Show or hide steps" aria-label="Show or hide steps">${g.stepsOpen?'▾':'▸'}</button><span class="lab">${gi+1})</span>
  <input class="gt" type="text" value="${esc(g.name)}" placeholder="Goal title" onchange="gset(${gi},'name',this.value)" aria-label="Goal title"><span class="mu pn">Priority ${gi+1}</span>
  <button class="tg ${g.desc?'has':''}" onclick="togG(${gi})" aria-expanded="${g.open}" title="Show or hide description" aria-label="Show or hide description">${g.open?'▾':'▸'}</button>
  <b class="pc" id="gp${gi}">${p>=100?'✓ ':''}${p}%</b>
  <button class="ib" onclick="mvG(${gi},-1)" ${gi?'':'disabled'} title="Move up" aria-label="Move up">▲</button><button class="ib" onclick="mvG(${gi},1)" ${gi<n-1?'':'disabled'} title="Move down" aria-label="Move down">▼</button><button class="ib" onclick="delG(${gi})" title="Delete goal" aria-label="Delete goal">${TR}</button></div>
  <div class="bar thin"><i id="gb${gi}" style="width:${p}%"></i></div>
- ${g.open?`<textarea style="margin-top:8px" placeholder="Describe this goal" onchange="gset(${gi},'desc',this.value)" aria-label="Goal description">${esc(g.desc)}</textarea>`:''}
+ ${g.open?`<textarea style="margin-top:8px" placeholder="Describe this goal" onchange="gset(${gi},'desc',this.value)" aria-label="Goal description">${esc(g.desc)}</textarea>${palHtml(g,gi)}`:''}
  ${g.stepsOpen?`<div class="stl">${g.steps.map((s,si)=>S.settings.hideDone&&s.done?'':stepHtml(gi,s,si,g.steps.length-1)).join('')}${S.settings.hideDone&&g.steps.some(s=>s.done)?`<div class="mu note" style="margin:4px 2px">${g.steps.filter(s=>s.done).length} completed step${g.steps.filter(s=>s.done).length===1?'':'s'} hidden</div>`:''}</div>`:''}</div></div>`}).join('')||'<p class="mu">No goals yet. Add one to get started.</p>'}
 
 /* ---------- Dragging steps (within and across goals) ---------- */
@@ -575,11 +656,11 @@ function dend(){clearMarks();drag=null;dropAt=null;render()}
 /* ---------- Priorities ---------- */
 function renderPri(){
  const k=+$('topn').value,today=iso(new Date()),rows=[];let late=0;
- S.goals.forEach((g,gi)=>g.steps.forEach((s,si)=>{if(!s.done){if(s.date&&s.date<today)late++;rows.push({g,gi,s,si,r:g.steps.filter((x,i)=>!x.done&&i<=si).length})}}));
+ S.goals.forEach((g,gi)=>g.steps.forEach((s,si)=>{if(!s.done&&!s.skip){if(s.date&&s.date<today)late++;rows.push({g,gi,s,si,r:g.steps.filter((x,i)=>!x.done&&!x.skip&&i<=si).length})}}));
  $('bd').textContent=late;$('bd').hidden=!late;$('bd').title=late+' overdue';
  const top=$('pmode').value==='top';$('pkw').hidden=!top;const X=top?Math.max(1,+$('pk').value||1):Infinity;
  const list=rows.filter(x=>x.r<=k).sort((a,b)=>a.gi-b.gi||(a.s.date||'9999').localeCompare(b.s.date||'9999')||a.si-b.si);
- $('pri').innerHTML=list.length?list.map((x,i)=>{const on=i<X;return `<div class="pr ${on?'':'dim'}"><span class="n" style="color:${GC[x.gi%GC.length]}">${i+1}</span><div style="flex:1"><div><span class="mu">${stepLab(x.gi,x.si)}</span> <b>${esc(x.s.title)||'Untitled step'}</b></div><div class="mu">${esc(x.g.name)||'Untitled goal'} · priority ${x.gi+1}${x.s.date?` · due ${fmtD(x.s.date)}${x.s.date<today?' <span class="bad">(overdue)</span>':''}`:' · no date'} · ${x.s.pct}%</div>${x.s.open&&x.s.desc?`<div class="mu">${esc(x.s.desc)}</div>`:''}</div><button class="tg ${x.s.desc?'has':''}" onclick="togS(${x.gi},${x.si})" aria-expanded="${x.s.open}" title="Show or hide details" aria-label="Show or hide details">${x.s.open?'▾':'▸'}</button>${on?`<label class="mu"><input type="checkbox" onchange="stog(${x.gi},${x.si})"> Done</label>`:''}</div>`}).join(''):'<p class="mu">Nothing left to do. Every step is complete, or there are no goals yet.</p>'}
+ $('pri').innerHTML=list.length?list.map((x,i)=>{const on=i<X;return `<div class="pr ${on?'':'dim'}"><span class="n" style="color:${gcol(x.g,x.gi)}">${i+1}</span><div style="flex:1"><div><span class="mu">${stepLab(x.gi,x.si)}</span> <b>${esc(x.s.title)||'Untitled step'}</b></div><div class="mu">${esc(x.g.name)||'Untitled goal'} · priority ${x.gi+1}${x.s.date?` · due ${fmtD(x.s.date)}${x.s.date<today?' <span class="bad">(overdue)</span>':''}`:' · no date'} · ${x.s.pct}%</div>${x.s.open&&x.s.desc?`<div class="mu">${esc(x.s.desc)}</div>`:''}</div><button class="tg ${x.s.desc?'has':''}" onclick="togS(${x.gi},${x.si})" aria-expanded="${x.s.open}" title="Show or hide details" aria-label="Show or hide details">${x.s.open?'▾':'▸'}</button>${on?`<label class="mu"><input type="checkbox" onchange="stog(${x.gi},${x.si})"> Done</label>`:''}</div>`}).join(''):'<p class="mu">Nothing left to do. Every step is complete, or there are no goals yet.</p>'}
 
 /* ---------- This week ---------- */
 function mon(d){d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
@@ -595,7 +676,7 @@ function rate(n){W().rating=n;save();renderWeek()}
 const setv=(id,v)=>{const e=$(id);if(e.value!==v)e.value=v};
 function wkStats(x){const a=iso(x),e=new Date(x);e.setDate(e.getDate()+6);const b=iso(e),w=S.weeks[a];let done=0,tot=0;
  if(w){tot+=w.tasks.length;done+=w.tasks.filter(t=>t.done).length}
- S.goals.forEach(g=>g.steps.forEach(s=>{if(s.date&&s.date>=a&&s.date<=b){tot++;if(s.done)done++}}));
+ S.goals.forEach(g=>g.steps.forEach(s=>{if(s.date&&s.date>=a&&s.date<=b&&!s.skip){tot++;if(s.done)done++}}));
  return{done,tot,v:tot?Math.round(100*done/tot):0}}
 function rng(x){const e=new Date(x);e.setDate(e.getDate()+6);return md(x)+'–'+md(e)}
 function renderWeek(){
@@ -643,7 +724,7 @@ async function openFolder(f){
  else{S=S||seed();save()}
  recalc();
  try{const d=await api.device();device=d.name}catch(e){device=/Windows/.test(navigator.userAgent)?'Windows computer':'This device'}
- $('first').hidden=true;$('main').hidden=false;$('where').textContent=f;$('change-folder').hidden=!isElectron;$('web-note').hidden=isElectron;show(page);
+ $('first').hidden=true;$('main').hidden=false;$('where').textContent=f;$('change-folder').hidden=!isElectron;$('web-note').hidden=isElectron;show(page);if(!S.settings.welcomed)showWelcome();
 }
 async function pick(){const f=await api.choose();if(f)openFolder(f)}
 (async()=>{try{const f=await api.folder();if(f)openFolder(f);else $('first').hidden=false}catch(e){$('first').hidden=false}})();
